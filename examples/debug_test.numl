@@ -1,0 +1,23 @@
+fn test_debug(x: int, y: float) -> int
+  let a: int = 10;
+  let b: float = 3.14;
+  let sum: float = 0.0;
+  for i = 0 to 10 {
+    sum = sum + sin(b + float(i));
+    if i > 5 {
+      print(sum);
+    }
+  }
+  let j: int = 0;
+  while j < 3 {
+    j = j + 1;
+    printi(j);
+  }
+  return a + x;
+}
+
+fn main() -> int {
+  let result: int = test_debug(5, 2.718);
+  printi(result);
+  return 0;
+}

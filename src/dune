@@ -1,0 +1,18 @@
+(library
+ (name numl_lib)
+ (public_name numl)
+ (modules ast lexer parser semant codegen stdlib)
+ (libraries llvm llvm.scalar_opts)
+ )
+
+(executable
+ (name numlc)
+ (public_name numlc)
+ (modules main)
+ (libraries numl_lib llvm llvm.scalar_opts cmdliner)
+ )
+
+(menhir
+ (modules parser)
+ (flags --explain --inspect)
+ )

@@ -1,0 +1,25 @@
+// Matrix operations example
+// Demonstrates: matrix creation, multiplication, transposition
+
+fn main() -> float {
+    // Create a 2x2 matrix
+    let A = [1.0, 2.0; 3.0, 4.0];
+
+    // Create another 2x2 matrix
+    let B = [5.0, 6.0; 7.0, 8.0];
+
+    // Matrix multiplication
+    let C = mat_mul(A, 2, 2, B, 2, 2);
+
+    // Matrix addition
+    let D = mat_add(A, 2, 2, B);
+
+    // Matrix transpose
+    let AT = mat_transpose(A, 2, 2);
+
+    // Access an element
+    let val = mat_get(C, 2, 0, 1);
+    print(val);
+
+    return val;
+}

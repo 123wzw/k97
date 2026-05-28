@@ -1,0 +1,21 @@
+// Basic numerical computation example
+// Demonstrates: variable declarations, loops, conditions, math functions
+
+fn main() -> float {
+    // Variable declarations
+    let pi = 3.14159265358979;
+    let n = 1000;
+    let dx = pi / (float)n;
+
+    // Numerical integration using trapezoidal rule
+    // Integrating sin(x) from 0 to pi
+    let sum = 0.0;
+    for i = 0 to n {
+        let x = (float)i * dx;
+        let y = sin(x);
+        sum = sum + y * dx;
+    }
+
+    print(sum);
+    return sum;
+}

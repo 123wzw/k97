@@ -1,0 +1,78 @@
+// Nested loop test: matrix multiplication with nested loops
+// Tests: variable scoping, nested for loops, variable shadowing,
+//        while loop inside for loop, if inside nested loops
+
+fn mat_mul_manual(A: float, B: float, ra: int, ca: int, cb: int) -> float {
+    let C = mat_alloc(ra, cb);
+    for i = 0 to ra {
+        for j = 0 to cb {
+            let sum = 0.0;
+            for k = 0 to ca {
+                let a_val = mat_get(A, ca, i, k);
+                let b_val = mat_get(B, cb, k, j);
+                sum = sum + a_val * b_val;
+            }
+            mat_set(C, cb, i, j, sum);
+        }
+    }
+    return C;
+}
+
+fn nested_loop_with_if(n: int) -> float {
+    let count = 0;
+    for i = 0 to n {
+        for j = 0 to i {
+            if (i + j) % 2 == 0 {
+                count = count + 1;
+            }
+        }
+    }
+    return (float)count;
+}
+
+fn while_in_for(n: int) -> float {
+    let total = 0.0;
+    for i = 0 to n {
+        let x = (float)i;
+        while x > 0.5 {
+            x = x * 0.5;
+            total = total + x;
+        }
+    }
+    return total;
+}
+
+fn shadowing_test(n: int) -> float {
+    let result = 0.0;
+    for i = 0 to n {
+        let inner = (float)i * 2.0;
+        for i = 0 to 3 {
+            inner = inner + (float)i;
+        }
+        result = result + inner;
+    }
+    return result;
+}
+
+fn main() -> float {
+    // Test 1: Nested for loops - matrix multiplication
+    let A = [1.0, 2.0; 3.0, 4.0];
+    let B = [5.0, 6.0; 7.0, 8.0];
+    let C = mat_mul_manual(A, B, 2, 2, 2);
+    print(mat_get(C, 2, 0, 0));
+    print(mat_get(C, 2, 1, 1));
+
+    // Test 2: Nested loops with if
+    let t2 = nested_loop_with_if(10);
+    print(t2);
+
+    // Test 3: While inside for
+    let t3 = while_in_for(5);
+    print(t3);
+
+    // Test 4: Variable shadowing in nested loops
+    let t4 = shadowing_test(4);
+    print(t4);
+
+    return t4;
+}

@@ -1,0 +1,19 @@
+// Linear algebra example
+// Demonstrates: solving linear systems, vector operations
+
+fn main() -> float {
+    // Solve the linear system Ax = b
+    // where A = [[2.0, 1.0], [1.0, 3.0]] and b = [4.0, 5.0]
+    let A = [2.0, 1.0; 1.0, 3.0];
+    let b = [4.0, 5.0];
+
+    let x = solve(A, 2, b);
+
+    // Print the solution
+    let x0 = mat_get(x, 2, 0, 0);
+    let x1 = mat_get(x, 2, 1, 0);
+    print(x0);
+    print(x1);
+
+    return x0;
+}
